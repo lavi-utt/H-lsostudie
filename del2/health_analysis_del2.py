@@ -24,6 +24,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import r2_score, mean_squared_error, accuracy_score, precision_score, recall_score, f1_score, roc_auc_score, roc_curve, auc
 from mpl_toolkits.mplot3d import Axes3D
+import matplotlib.patches as mpatches
 
 # Sätt seed för reproducerbarhet
 np.random.seed(42)
@@ -72,7 +73,7 @@ class HealthAnalyzer:
         """
         return self.df[columns].agg(['mean', 'median', 'min', 'max'])
     
-    def plot_histogram(self, column, bins=30, color='skyblue', title=None, xlabel=None, ylabel='Frekvens'):
+    def plot_histogram(self, column, bins=30, color='skyblue', title=None, xlabel=None, ylabel='Frekvens', save_path=None):
         """
         Skapar ett histogram för en given kolumn.
         
@@ -83,6 +84,7 @@ class HealthAnalyzer:
             title (str): Titel på grafen
             xlabel (str): Etikett på x-axeln
             ylabel (str): Etikett på y-axeln
+            save_path (str): Sökväg för att spara grafen
         """
         plt.figure(figsize=(10, 6))
         plt.hist(self.df[column], bins=bins, edgecolor='black', alpha=0.7, color=color)
@@ -92,9 +94,13 @@ class HealthAnalyzer:
             plt.xlabel(xlabel)
         plt.ylabel(ylabel)
         plt.grid(True, alpha=0.3)
-        plt.show()
+        if save_path:
+            plt.savefig(save_path)
+            plt.close()
+        else:
+            plt.show()
     
-    def plot_boxplot(self, x_col, y_col, palette='pastel', title=None, xlabel=None, ylabel=None):
+    def plot_boxplot(self, x_col, y_col, palette='pastel', title=None, xlabel=None, ylabel=None, save_path=None):
         """
         Skapar ett boxplot för en numerisk variabel grupperad av en kategorial variabel.
         
@@ -105,6 +111,7 @@ class HealthAnalyzer:
             title (str): Titel på grafen
             xlabel (str): Etikett på x-axeln
             ylabel (str): Etikett på y-axeln
+            save_path (str): Sökväg för att spara grafen
         """
         plt.figure(figsize=(10, 6))
         sns.boxplot(x=x_col, y=y_col, data=self.df, palette=palette)
@@ -115,9 +122,13 @@ class HealthAnalyzer:
         if ylabel:
             plt.ylabel(ylabel)
         plt.grid(True, alpha=0.3)
-        plt.show()
+        if save_path:
+            plt.savefig(save_path)
+            plt.close()
+        else:
+            plt.show()
     
-    def plot_bar(self, column, title=None, xlabel=None, ylabel='Antal'):
+    def plot_bar(self, column, title=None, xlabel=None, ylabel='Antal', save_path=None):
         """
         Skapar ett stapeldiagram för en kategorial variabel.
         
@@ -126,6 +137,7 @@ class HealthAnalyzer:
             title (str): Titel på grafen
             xlabel (str): Etikett på x-axeln
             ylabel (str): Etikett på y-axeln
+            save_path (str): Sökväg för att spara grafen
         """
         plt.figure(figsize=(8, 6))
         counts = self.df[column].value_counts()
@@ -137,7 +149,11 @@ class HealthAnalyzer:
         if ylabel:
             plt.ylabel(ylabel)
         plt.grid(True, alpha=0.3, axis='y')
-        plt.show()
+        if save_path:
+            plt.savefig(save_path)
+            plt.close()
+        else:
+            plt.show()
 
 # Skapa en instans av HealthAnalyzer
 print("\nTestar HealthAnalyzer-klass:")
@@ -476,7 +492,6 @@ ax.set_ylabel('Vikt (kg)')
 ax.set_zlabel('Blodtryck (mmHg)')
 
 # Lägg till färglegend
-import matplotlib.patches as mpatches
 red_patch = mpatches.Patch(color='red', label='Sjukdom')
 green_patch = mpatches.Patch(color='green', label='Ingen sjukdom')
 plt.legend(handles=[red_patch, green_patch])
