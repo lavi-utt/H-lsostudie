@@ -47,13 +47,11 @@ health_study_project/
 
 ### Required Libraries
 ```
-numpy==1.26.4
-pandas==2.2.2
-matplotlib==3.9.2
-scipy==1.14.1
-scikit-learn==1.5.2
-jupyter==1.0.0
-ipykernel==6.29.5
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+scipy==1.18.1
+scikit-learn==1.9.1
 seaborn==0.13.2
 ```
 
