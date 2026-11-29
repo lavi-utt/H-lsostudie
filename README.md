@@ -1,6 +1,6 @@
 # Health Study Data Analysis - Individuell Uppgift
 
-This repository contains the complete solution for the Health Study individual assignment, divided into two parts as specified.
+This repository contains Del 1 of the Health Study individual assignment.
 
 ## Overview
 
@@ -23,20 +23,10 @@ health_study_project/
 │   └── health_study_dataset.csv  # Dataset (800 participants)
 ├── del1/                   # Del 1 files
 │   └── health_analysis_del1.py   # Basic analysis script
-├── del2/                   # Del 2 files
-│   └── health_analysis_del2.py   # Advanced analysis script
-└── output/                 # Generated visualizations (ignored)
+└── output/                 # Generated visualizations (PNG)
 ```
 
-## GitHub Branches
-
-This repository uses two branches as required:
-
-### Branch: `del1`
-Contains:
-- Del 1 analysis script (`del1/health_analysis_del1.py`)
-- Dataset (`data/health_study_dataset.csv`)
-- Documentation (README.md, requirements.txt, .gitignore)
+## Del 1 Requirements
 
 **Del 1 Requirements (G):**
 - ✅ Descriptive analysis (mean, median, min, max)
@@ -48,24 +38,6 @@ Contains:
 **Del 1 Requirements (VG):**
 - ✅ Confidence interval with 2 methods (normal approximation + bootstrap)
 - ✅ Power analysis simulation
-- ✅ Method motivation and documentation
-
-### Branch: `del2`
-Contains:
-- All Del 1 content
-- Del 2 analysis script (`del2/health_analysis_del2.py`)
-
-**Del 2 Requirements (G):**
-- ✅ Structured code with functions and classes
-- ✅ HealthAnalyzer class
-- ✅ Linear algebra applications (regression, PCA)
-- ✅ Extended analysis and visualization
-- ✅ Documentation with docstrings
-
-**Del 2 Requirements (VG):**
-- ✅ Advanced class (AdvancedHealthAnalyzer)
-- ✅ Multiple regression
-- ✅ Additional visualizations (3D plot, correlation matrix)
 - ✅ Method motivation and documentation
 
 ## Requirements
@@ -109,11 +81,6 @@ seaborn==0.13.2
    python del1/health_analysis_del1.py
    ```
 
-5. **Run Del 2:**
-   ```bash
-   python del2/health_analysis_del2.py
-   ```
-
 ## Del 1 Analysis Summary
 
 The Del 1 script (`health_analysis_del1.py`) performs:
@@ -145,32 +112,14 @@ The Del 1 script (`health_analysis_del1.py`) performs:
    - Method motivation (VG)
    - References to statistical theory
 
-## Del 2 Analysis Summary
+## Graphs
 
-The Del 2 script (`health_analysis_del2.py`) extends Del 1 with:
-
-1. **Code Structure**
-   - `HealthAnalyzer` class: Basic analysis functions
-   - `AdvancedHealthAnalyzer` class: Advanced statistical methods (VG)
-   
-2. **Linear Algebra Applications**
-   - Simple linear regression: Predicts blood pressure from age
-   - Multiple linear regression: Predicts blood pressure from age, weight, cholesterol (VG)
-   - PCA analysis: Finds patterns in the data
-
-3. **Extended Analysis**
-   - Blood pressure vs age by gender
-   - Disease prevalence by gender and smoking status
-   - Correlation matrix
-   - 3D visualization of age, weight, and blood pressure (VG)
-
-4. **Advanced Methods**
-   - Logistic regression for disease prediction (VG)
-   - ROC curve visualization (VG)
-
-5. **Documentation**
-   - Full docstrings for all functions and classes
-   - Method motivation and references (VG)
+| | |
+|---|---|
+| ![Histogram över blodtryck](output/del1_histogram_blodtryck.png) | ![Boxplot vikt per kön](output/del1_boxplot_vikt_per_kon.png) |
+| ![Andel rökare](output/del1_barplot_rokare.png) | ![Simulering sjukdom](output/del1_simulering_sjukdom.png) |
+| ![Bootstrap-fördelning](output/del1_bootstrap_forelning.png) | ![Permutationstest](output/del1_permutationstest.png) |
+| ![Power-analys](output/del1_power_analys.png) | |
 
 ## Key Features
 
@@ -186,40 +135,32 @@ The Del 2 script (`health_analysis_del2.py`) extends Del 1 with:
 
 ### Quality Assurance
 - All code tested and verified
-- Clear separation of Del 1 and Del 2
-- Proper branch structure as required
 
 ## Grading Criteria
 
 ### Godkänt (G)
 - ✅ All Del 1 requirements met
-- ✅ All Del 2 requirements met
 - ✅ Code runs without errors
 - ✅ Proper use of Python libraries
 
 ### Väl Godkänt (VG)
 - ✅ All G requirements
-- ✅ Additional methods (bootstrap, permutation test, multiple regression)
+- ✅ Additional methods (bootstrap, permutation test)
 - ✅ Power analysis
-- ✅ Advanced class structure
 - ✅ Method motivation and documentation
-- ✅ Extra visualizations
 
 ## Submission
 
 To submit your work:
 
 1. Make sure your GitHub repository is **public**
-2. Verify the repository contains the correct branches:
-   - `del1` - Only Del 1 content
-   - `del2` - Del 1 + Del 2 content
-3. Test that all scripts run successfully
-4. Submit the GitHub repository URL
+2. Test that the script runs successfully
+3. Submit the GitHub repository URL
 
 ## Notes
 
 - The `.venv` directory is excluded via `.gitignore`
-- The `output/` directory is excluded via `.gitignore`
+- The generated graphs in `output/` are included in the repository
 - All Python scripts use UTF-8 encoding
 - All visualizations are saved as PNG files
 
@@ -229,6 +170,6 @@ For questions or issues, please refer to the assignment instructions or contact 
 
 ---
 
-**Project created:** November 2024  
+**Project created:** November 2026  
 **Python version:** 3.14.3  
-**Author:** [Your Name]
+**Author:** lavi-utt
